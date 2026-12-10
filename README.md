@@ -370,44 +370,12 @@ If you find a bug, [open an issue](https://github.com/MrZayidKhan/EmotiTune/issu
 
 ## 💜 Meet the Team
 
-<div align="center">
-
-**Four minds. One vibe. Endless beats.** 🎧
-
-Built with passion, curiosity, and way too many playlists by:
-
-<table>
-  <tr>
-    <td align="center" width="25%">
-      <a href="https://github.com/MrZayidKhan">
-        <img src="https://github.com/MrZayidKhan.png?size=120" width="100" alt="MrZayidKhan avatar" /><br />
-        <b>@MrZayidKhan</b>
-      </a>
-    </td>
-    <td align="center" width="25%">
-      <a href="https://github.com/MdUmairZ">
-        <img src="https://github.com/MdUmairZ.png?size=120" width="100" alt="MdUmairZ avatar" /><br />
-        <b>@MdUmairZ</b>
-      </a>
-    </td>
-    <td align="center" width="25%">
-      <a href="https://github.com/legend-codes">
-        <img src="https://github.com/legend-codes.png?size=120" width="100" alt="legend-codes avatar" /><br />
-        <b>@legend-codes</b>
-      </a>
-    </td>
-    <td align="center" width="25%">
-      <a href="https://github.com/MrHassaanX">
-        <img src="https://github.com/MrHassaanX.png?size=120" width="100" alt="MrHassaanX avatar" /><br />
-        <b>@MrHassaanX</b>
-      </a>
-    </td>
-  </tr>
-</table>
-
-**Made together. Powered by AI. Driven by music.** 💜
-
-</div>
+| Team member | Contribution area |
+| --- | --- |
+| **Mohammad Zaid Khan** | Led the hardware setup and end-to-end integration, connecting the ESP32 gesture input, facial-expression pipeline, Spotify playback, and logging. |
+| Mohammad Hassan | Web interface and playback experience. |
+| Mohammad Muneeb | Gesture-control workflows and prototype testing. |
+| Mohammad Umair Z | Mood-matched playlist organization, logging workflows, and demo preparation. |
 
 > **Music is personal. EmotiTune makes the playlist feel a little more personal, too.**
 
