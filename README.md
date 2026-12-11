@@ -373,9 +373,9 @@ If you find a bug, [open an issue](https://github.com/MrZayidKhan/EmotiTune/issu
 | Team member | Contribution area |
 | --- | --- |
 | **Mohammed Zayid Khan** | Led the hardware setup and end-to-end integration, connecting the ESP32 gesture input, facial-expression pipeline, Spotify playback, and logging. |
-| **Mohammad Hassan** | Web interface and playback experience. |
+| **Mohammad Hassan** | Designed the web interface and worked on the playback experience. |
 | **Mohammad Muneeb** | Worked on gesture-to-playback controls and tested the ESP32 prototype. |
-| **Mohammad Umair Z** | Organized mood-based playlists, checked the logging flow, and also prepared the demo. |
+| **Mohammad Umair Z** | Organized mood-based playlists, checked the logging workflow, and prepared the demo. |
 
 > **Music is personal. EmotiTune makes the playlist feel a little more personal, too.**
 
