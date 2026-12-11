@@ -1,139 +1,46 @@
-<div align="center">
+![EmotiTune title card with an animated audio equalizer](docs/assets/emotitune-header.svg)
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,35:4F46E5,70:8B5CF6,100:06B6D4&height=245&section=header&text=EmotiTune&fontSize=76&fontColor=FFFFFF&fontAlignY=37&desc=Where%20facial%20expressions%20meet%20your%20next%20favorite%20song.&descSize=18&descAlignY=62&animation=fadeIn" width="100%" alt="EmotiTune — Where facial expressions meet your next favorite song" />
+# EmotiTune
 
-### 🎧 Your face sets the vibe. Your music follows.
+EmotiTune is a local music-control prototype. A webcam estimates a facial expression, Spotify plays a playlist mapped to that expression, and a browser dashboard shows the history saved to Google Sheets. An external ESP32 controller can send playback gestures to the same Flask app.
 
-**An AI-powered, IoT-inspired music experience that reads facial expressions, chooses Spotify playlists, and turns emotion data into an interactive dashboard.**
+[Run locally](#quick-start) · [How it works](#how-it-works) · [Tech stack](#tech-stack) · [API reference](#api-reference) · [Project team](#project-team)
 
-<br />
+## The listening session
 
-[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)](https://opencv.org/)
-[![Spotify](https://img.shields.io/badge/Spotify-1DB954?style=for-the-badge&logo=spotify&logoColor=white)](https://developer.spotify.com/)
-[![Flask](https://img.shields.io/badge/Flask-111827?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
-[![ESP32](https://img.shields.io/badge/ESP32-IoT%20API-E7352C?style=for-the-badge&logo=espressif&logoColor=white)](https://www.espressif.com/)
+| Input | What happens |
+| --- | --- |
+| Webcam | OpenCV captures frames and DeepFace estimates the dominant expression and its confidence. |
+| Spotify | A mapped expression can switch the active playlist when the cooldown passes. |
+| Dashboard | The browser reads recorded expressions and displays a timeline, distribution chart, recent logs, and playlist embed. |
+| Gesture controller | An ESP32 or another HTTP client can send play, pause, next, and previous commands. |
 
-[![Stars](https://img.shields.io/github/stars/MrZayidKhan/EmotiTune?style=flat-square&logo=github&label=Stars&color=8B5CF6)](https://github.com/MrZayidKhan/EmotiTune/stargazers)
-[![Last Commit](https://img.shields.io/github/last-commit/MrZayidKhan/EmotiTune?style=flat-square&label=Last%20commit&color=06B6D4)](https://github.com/MrZayidKhan/EmotiTune/commits/main/)
-![Stage](https://img.shields.io/badge/Stage-Prototype-F59E0B?style=flat-square)
+| Expression | Playlist |
+| --- | --- |
+| Happy | Happy Hits |
+| Sad | Sad Songs |
+| Angry | Calming vibes |
+| Neutral | Mood Booster |
 
-<br />
+The dashboard can also display fear and surprise, which have no playlist assigned. Expression labels are model estimates.
 
-[**✨ Explore Features**](#-the-experience) · [**🧠 How It Works**](#-behind-the-beats) · [**🚀 Get Started**](#-quick-start) · [**🔌 API**](#-api-reference) · [**🛣️ Roadmap**](#-whats-next)
-
-</div>
-
----
-
-## 💿 Not just a playlist. A playlist that reacts to you.
-
-Ever spent more time searching for the *right* song than actually listening to music?
-
-**EmotiTune** explores a different interaction: your webcam captures a frame, **DeepFace** estimates the expression on your face, and **Spotify** receives a playlist selected for that expression. Meanwhile, a lightweight dashboard shows your logged expression history, trends, and playlist recommendation.
-
-No dropdown full of moods. No endless scrolling. Just **camera → AI → music**.
-
-> [!NOTE]
-> EmotiTune analyzes **facial expressions**, not private thoughts or a clinically verified emotional state. Its results are estimates, and the current repository is a **prototype**, not a production-ready wellness tool.
-
-## ✨ The Experience
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-### 🧠 AI expression recognition
-
-Uses **DeepFace + OpenCV** to analyze webcam frames and estimate the dominant facial expression and confidence score.
-
-</td>
-<td width="50%" valign="top">
-
-### 🎶 Mood-matched Spotify
-
-Maps four expressions to curated Spotify playlists and attempts to change playback when the detected expression changes.
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### 📊 Your emotional soundtrack, visualized
-
-An animated dashboard offers a current-expression card, **timeline**, **distribution chart**, and **recent logs**.
-
-</td>
-<td width="50%" valign="top">
-
-### ☁️ Google Sheets logging
-
-Sends expression records to a configurable **Google Apps Script** endpoint and reads saved history back into the dashboard.
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### 🤖 ESP32 gesture-control endpoint
-
-A Flask route accepts `play`, `pause`, `next`, and `previous` gesture commands from an external controller.
-
-</td>
-<td width="50%" valign="top">
-
-### ⚡ Thoughtful processing
-
-Background analysis runs on an approximately **3-second** interval, with frame-difference skipping and a **20-second** playlist-switch cooldown.
-
-</td>
-</tr>
-</table>
-
-## 🎭 Pick a face. Catch a vibe.
-
-<div align="center">
-
-| Expression | Vibe | Spotify mapping |
-|:---:|:---|:---|
-| 😊 **Happy** | Turn it up — good energy only | **Happy Hits** |
-| 😢 **Sad** | Sometimes you need to feel the lyrics | **Sad Songs** |
-| 😠 **Angry** | Reset the mood, cool the noise | **Calming vibes** |
-| 😐 **Neutral** | A little soundtrack boost | **Mood Booster** |
-
-</div>
-
-**Also recognized by the dashboard:** 😱 Fear and 😲 Surprise. These currently have **no assigned Spotify playlist**. DeepFace can return other expression labels; not all of them are mapped in the dashboard or playback logic.
-
-## 🧠 Behind the Beats
+## How it works
 
 ```mermaid
 flowchart TD
-    A[📷 Webcam] --> B[OpenCV frame capture]
-    B --> C[DeepFace expression analysis]
-    C --> D{Supported playlist mood?}
-    D -->|Yes + cooldown passed| E[Flask POST /play_playlist]
-    E --> F[Spotify Web API]
-    F --> G[🎵 Playback on Spotify device]
-    C --> H{Confidence >= 60%?}
-    H -->|Yes + logging interval passed| I[Google Apps Script endpoint]
-    I --> J[(Google Sheets)]
-    J --> K[HTML / JavaScript dashboard]
-    K --> L[📈 Timeline · Distribution · History]
-    K --> M[🎧 Spotify playlist embed]
-    N[ESP32 or HTTP client] --> O[Flask POST /esp32/gesture]
-    O --> F
-
-    classDef ai fill:#312E81,stroke:#818CF8,color:#FFFFFF;
-    classDef music fill:#065F46,stroke:#34D399,color:#FFFFFF;
-    classDef data fill:#164E63,stroke:#67E8F9,color:#FFFFFF;
-    class C ai;
-    class F,G music;
-    class I,J,K,L data;
+    Camera[Webcam] --> Vision[OpenCV and DeepFace]
+    Vision --> App[Python controller]
+    Gestures[ESP32 gesture commands] --> App
+    App --> Spotify[Spotify Web API]
+    App --> Script[Google Apps Script]
+    Script --> Sheet[(Google Sheets)]
+    Dashboard[Browser dashboard] -->|Reads history via| Script
 ```
 
+The Flask routes and webcam loop share one Python process. Google Apps Script handles the separate dashboard data connection.
+
 <details>
-<summary><b>🔍 Nerd mode: current update intervals</b></summary>
+<summary><strong>Inference, playback, and logging intervals</strong></summary>
 
 <br />
 
@@ -150,7 +57,7 @@ These are code-level intervals, not guaranteed real-time performance. Device spe
 
 </details>
 
-## 🛠️ Built With
+## Tech stack
 
 | Layer | Technology | Why it's here |
 |---|---|---|
@@ -159,35 +66,33 @@ These are code-level intervals, not guaranteed real-time performance. Device spe
 | **Backend** | Python · Flask · Flask-CORS | Local endpoints for playback and gesture commands |
 | **Music** | Spotipy · Spotify Web API | Authenticated Spotify playback control |
 | **Data logging** | Google Apps Script · Google Sheets | Store and retrieve expression records |
-| **Dashboard** | HTML · CSS · JavaScript | Responsive, animated experience |
+| **Dashboard** | HTML · CSS · JavaScript | Dashboard layout and data fetching |
 | **Visualizations** | Chart.js | Expression timeline and distribution |
 | **Motion** | Anime.js | Dashboard refresh interaction |
 | **IoT interface** | ESP32-compatible HTTP endpoint | Receive gesture events from external hardware |
 
-## 📁 Repository Layout
+## Repository layout
 
 ```text
 EmotiTune/
 ├── Emotion_script.py     # Webcam AI + Flask API + Spotify + logging
 ├── index.html            # Dashboard + playlist embed + charts
-└── README.md             # You are here ✨ (add this file)
+└── README.md             # Setup and API documentation
 ```
 
-**Why only two application files?** This is a compact proof of concept: one Python process powers computer vision and local HTTP endpoints, while one standalone HTML page handles the dashboard.
-
-## 🚀 Quick Start
+## Quick start
 
 > [!IMPORTANT]
 > **Some setup is required before the project will run end to end.** The repository contains placeholders for Spotify and Google Apps Script credentials/URLs; it does **not** include a Google Apps Script implementation or ESP32 firmware.
 
-### 01 · Clone the project
+### 1. Clone the project
 
 ```bash
 git clone https://github.com/MrZayidKhan/EmotiTune.git
 cd EmotiTune
 ```
 
-### 02 · Create an environment & install dependencies
+### 2. Create an environment and install dependencies
 
 Use a Python version supported by your local DeepFace/TensorFlow installation (Python **3.10 or 3.11** is a reasonable starting point).
 
@@ -210,7 +115,7 @@ python -m pip install opencv-python deepface requests flask flask-cors spotipy
 
 Depending on your platform, DeepFace/TensorFlow may need additional compatible dependencies.
 
-### 03 · Connect Spotify 🎧
+### 3. Connect Spotify
 
 1. Create an app in the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard).
 2. Enter the following values near the top of **`Emotion_script.py`**:
@@ -228,7 +133,7 @@ SPOTIFY_REDIRECT_URI = "http://127.0.0.1:5000/callback"
 > [!CAUTION]
 > The current script stores credentials directly in source code. **Do not commit actual client secrets or access tokens.** Move secrets to environment variables before publishing or sharing a configured version.
 
-### 04 · Connect Google Sheets ☁️
+### 4. Connect Google Sheets
 
 Create and deploy your own Google Apps Script web app that can:
 
@@ -258,7 +163,7 @@ const GAS_URL = "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec";
 
 The JSON above is the **format expected by this frontend**, not proof of a bundled backend. Configure deployment permissions and cross-origin access appropriately for your environment.
 
-### 05 · Fire it up 🔥
+### 5. Start the detector and dashboard
 
 **Terminal 1 — emotion detection + Spotify/IoT API**
 
@@ -283,7 +188,7 @@ Open **http://localhost:8000** in your browser.
 
 The dashboard **does not currently fetch directly from the Flask server**. It reads records using the configured Google Apps Script URL, so that data source must be working to display real history.
 
-## 🔌 API Reference
+## API reference
 
 The Python application starts Flask on **`http://localhost:5001`**.
 
@@ -326,7 +231,7 @@ Errors return a JSON object containing `status: "error"` and a `message`, with a
 
 </details>
 
-## 🧯 Before You Hit Play
+## Troubleshooting
 
 | Symptom | What to check |
 |---|---|
@@ -338,27 +243,24 @@ Errors return a JSON object containing `status: "error"` and a `message`, with a
 | **ESP32 commands do nothing** | You need separate device firmware sending the expected HTTP requests to a reachable host. That firmware is not part of this repository. |
 | **A mood is detected but no playlist matches** | Playback mappings cover only happy, sad, angry, and neutral. |
 
-### Project reality check
+### Prototype scope
 
 - ✅ Implemented in source: webcam pipeline, expression inference, playlist switching logic, Google Sheets integration hooks, Flask endpoints, responsive charts, and Spotify playlist embeds.
 - ⚙️ Configuration needed: Spotify developer credentials, account/device authorization, and Google Apps Script endpoints.
-- 🧩 Not included: Google Apps Script source, ESP32 firmware, automated tests, screenshots/demo assets, or a production deployment configuration.
+- The Google Apps Script implementation, ESP32 firmware, automated tests, and deployment configuration are outside the current repository.
 - 🔐 Prototype security: Flask binds to `0.0.0.0`, CORS is broadly enabled, and the endpoints have no app-level authentication. **Keep the backend on a trusted local network** unless you add proper security.
 
-## 🛣️ What's Next?
+<details>
+<summary><strong>Roadmap</strong></summary>
 
-A few upgrades that could take EmotiTune from a proof of concept to a more complete project:
+- Move Spotify credentials and service URLs into environment variables.
+- Publish Google Apps Script and ESP32 firmware examples.
+- Add editable playlist mappings, smoother predictions, and webcam and logging controls.
+- Pin dependencies and add automated checks and a dashboard recording.
 
-→ Move Spotify credentials and service URLs into `.env` configuration.  
-→ Add a complete Google Apps Script + sample Sheet template.  
-→ Publish ESP32 firmware and a wiring/gesture guide.  
-→ Add user-selectable playlist mappings for more expressions.  
-→ Improve face-presence checks and smooth predictions over time.  
-→ Add a webcam/privacy toggle and configurable logging retention.  
-→ Include automated tests, dependency pinning, and easy installers.  
-→ Publish real screenshots and a demo video.  
+</details>
 
-## 🤝 Contributing
+## Contributing
 
 Have an idea for a better playlist mapping, a cleaner dashboard, or a new way to control the music? **Issues and pull requests are welcome.**
 
@@ -368,7 +270,7 @@ Have an idea for a better playlist mapping, a cleaner dashboard, or a new way to
 
 If you find a bug, [open an issue](https://github.com/MrZayidKhan/EmotiTune/issues).
 
-## 💜 Meet the Team
+## Project team
 
 | Team member | Contribution area |
 | --- | --- |
@@ -376,15 +278,3 @@ If you find a bug, [open an issue](https://github.com/MrZayidKhan/EmotiTune/issu
 | **Mohammad Hassan** | Designed the web interface and worked on the playback experience. |
 | **Mohammad Muneeb** | Worked on gesture-to-playback controls and tested the ESP32 prototype. |
 | **Mohammad Umair Z** | Organized mood-based playlists, checked the logging workflow, and prepared the demo. |
-
-> **Music is personal. EmotiTune makes the playlist feel a little more personal, too.**
-
-<div align="center">
-
-### 🎧 Feel it. Detect it. Play it.
-
-If this project hits the right note, consider leaving a ⭐ on [EmotiTune](https://github.com/MrZayidKhan/EmotiTune).
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:06B6D4,50:8B5CF6,100:0F172A&height=100&section=footer" width="100%" alt="EmotiTune footer" />
-
-</div>
