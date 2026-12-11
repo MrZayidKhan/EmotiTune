@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="280" viewBox="0 0 1100 280" role="img" aria-labelledby="title desc">
+  <title id="title">EmotiTune</title>
+  <desc id="desc">A mint and violet audio equalizer animates beside the EmotiTune title.</desc>
+  <defs>
+    <linearGradient id="back" x2="1" y2="1">
+      <stop stop-color="#121226"/>
+      <stop offset="1" stop-color="#211a42"/>
+    </linearGradient>
+    <linearGradient id="wave" x2="1" y2="1">
+      <stop stop-color="#7df9d3"/>
+      <stop offset="1" stop-color="#a590ff"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .bar { transform-box: fill-box; transform-origin: center; animation: beat 2.4s ease-in-out infinite; }
+    .b2,.b6 { animation-delay: -.36s; }
+    .b3,.b5 { animation-delay: -.76s; }
+    .b4 { animation-delay: -1.12s; }
+    .b7 { animation-delay: -1.5s; }
+    @keyframes beat { 0%,100% { transform: scaleY(.62); } 50% { transform: scaleY(1); } }
+    @media (prefers-reduced-motion: reduce) { .bar { animation: none; } }
+  </style>
+  <rect x="1" y="1" width="1098" height="278" rx="22" fill="url(#back)" stroke="#544475" stroke-width="2"/>
+  <path d="M57 66h45" stroke="#7df9d3" stroke-width="3" stroke-linecap="round"/>
+  <text x="116" y="71" fill="#b9add8" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="3">WEBCAM + SPOTIFY</text>
+  <text x="54" y="158" fill="#f9f7ff" font-family="Arial,sans-serif" font-size="83" font-weight="700" letter-spacing="-3">EmotiTune</text>
+  <text x="58" y="208" fill="#d7ccef" font-family="Arial,sans-serif" font-size="25">Facial-expression playlists and gesture controls</text>
+  <rect x="751" y="51" width="295" height="178" rx="32" fill="#17162c" stroke="#57467e" stroke-width="2"/>
+  <g fill="url(#wave)">
+    <rect class="bar b1" x="790" y="122" width="18" height="36" rx="9"/>
+    <rect class="bar b2" x="824" y="108" width="18" height="64" rx="9"/>
+    <rect class="bar b3" x="858" y="90" width="18" height="100" rx="9"/>
+    <rect class="bar b4" x="892" y="73" width="18" height="134" rx="9"/>
+    <rect class="bar b5" x="926" y="94" width="18" height="92" rx="9"/>
+    <rect class="bar b6" x="960" y="111" width="18" height="58" rx="9"/>
+    <rect class="bar b7" x="994" y="121" width="18" height="38" rx="9"/>
+  </g>
+</svg>
